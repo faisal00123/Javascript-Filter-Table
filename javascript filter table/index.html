@@ -1,0 +1,40 @@
+
+
+
+
+
+
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Filter Table</title>
+</head>
+<body>
+
+<script>
+
+var items = [
+    { name: "Apple", category: "Fruit", type: "Citrus" },
+    { name: "Mango", category: "Fruit", type: "Tropical" },
+    { name: "Banana", category: "Fruit", type: "Tropical" },
+    { name: "Orange", category: "Fruit", type: "Citrus" },
+    { name: "Carrot", category: "Vegetable", type: "Root" },
+    { name: "Potato", category: "Vegetable", type: "Root" }
+];
+var nameSearch = prompt("Enter Name to search:").toLowerCase();
+var categorySearch = prompt("Enter Category (Fruit/Vegetable):").toLowerCase();
+var typeSearch = prompt("Enter Type (Citrus/Tropical/Root):").toLowerCase();
+var result = items.filter(function(item) {
+
+    var matchName = item.name.toLowerCase().includes(nameSearch);
+    var matchCategory = (categorySearch === "" || item.category.toLowerCase() === categorySearch);
+    var matchType = (typeSearch === "" || item.type.toLowerCase() === typeSearch);
+    return matchName && matchCategory && matchType;
+});
+console.log("Filtered Items:");
+console.log(result);
+</script>
+
+</body>
+</html>
